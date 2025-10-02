@@ -1,0 +1,1442 @@
+<!-- Expanded index.html - Adding ~1000 lines of meaningful content -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroVision Pro | Enterprise Facial Intelligence Platform</title>
+
+  <!-- External Dependencies -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- TensorFlow.js and MediaPipe for Real AI -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.10.0/dist/tf-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.10.0/dist/tf-backend-webgl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/face_detection.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-detection@1.0.0/dist/face-detection.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@1.0.0/dist/face-landmarks-detection.min.js"></script>
+
+  <!-- Local styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Enhanced Meta Tags -->
+  <meta name="description" content="NeuroVision Pro: Advanced facial recognition and intelligence platform with enterprise-grade security and privacy controls">
+  <meta name="keywords" content="facial recognition, AI, security, enterprise, biometrics">
+  <meta name="author" content="NeuroVision Pro">
+  
+  <!-- New: Open Graph and Twitter Cards for Social Sharing -->
+  <meta property="og:title" content="NeuroVision Pro - Enterprise Facial Intelligence">
+  <meta property="og:description" content="Advanced AI-powered facial recognition platform with enterprise security">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/neurovision-og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NeuroVision Pro">
+  <meta name="twitter:description" content="Enterprise-grade facial recognition AI platform">
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900/20 to-slate-900 min-h-screen font-inter overflow-x-hidden">
+
+  <!-- Privacy Consent Banner -->
+  <div id="privacyBanner" class="fixed bottom-0 left-0 right-0 bg-slate-800/95 backdrop-blur-xl border-t border-slate-700/50 z-50 transform translate-y-full transition-transform duration-300">
+    <div class="max-w-7xl mx-auto py-4 px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-slate-300 text-sm">
+        <strong>Privacy Notice:</strong> This application uses your camera for facial recognition. 
+        We process data locally and do not store images without your consent. 
+        <a href="#privacy-policy" class="text-blue-400 underline">Learn more</a>
+      </div>
+      <div class="flex gap-2">
+        <button id="acceptPrivacy" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium premium-btn primary">Accept &amp; Continue</button>
+        <button id="rejectPrivacy" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg text-sm font-medium premium-btn">Deny (Demo Mode)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notificationContainer" class="fixed top-4 right-4 space-y-3 z-50" aria-live="polite"></div>
+  <!-- NEW: Advanced Settings Modal -->
+  <div id="advancedSettingsModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="advancedSettingsTitle">
+    <div class="premium-modal-content max-w-4xl">
+      <div class="premium-modal-header">
+        <h3 id="advancedSettingsTitle">Advanced System Configuration</h3>
+        <button class="premium-modal-close" aria-label="Close advanced settings modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- AI Model Settings -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-brain text-purple-400"></i> AI Model Configuration</h4>
+              <span class="widget-status optimal">Optimized</span>
+            </div>
+            <div class="space-y-4">
+              <div class="setting-group">
+                <label class="form-label">Model Precision</label>
+                <select class="form-input" id="modelPrecision">
+                  <option value="high">High Precision (Slow)</option>
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="performance">Performance (Fast)</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label class="form-label">Confidence Threshold</label>
+                <input type="range" min="50" max="99" value="75" class="slider-gradient w-full" id="confidenceThreshold">
+                <div class="text-slate-400 text-xs mt-1" id="thresholdValue">75%</div>
+              </div>
+              <div class="setting-group">
+                <label class="form-label">Maximum Faces</label>
+                <input type="number" min="1" max="50" value="10" class="form-input" id="maxFaces">
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Settings -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-tachometer-alt text-green-400"></i> Performance</h4>
+              <span class="widget-status optimal">Optimal</span>
+            </div>
+            <div class="space-y-4">
+              <div class="setting-group">
+                <label class="form-label">Processing Threads</label>
+                <select class="form-input" id="processingThreads">
+                  <option value="1">Single Thread</option>
+                  <option value="2" selected>Dual Thread</option>
+                  <option value="4">Quad Thread</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label class="form-label">GPU Acceleration</label>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-300">Enable WebGL</span>
+                  <label class="switch">
+                    <input type="checkbox" id="gpuAcceleration" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="setting-group">
+                <label class="form-label">Memory Limit</label>
+                <input type="range" min="256" max="2048" value="512" class="slider-gradient w-full" id="memoryLimit">
+                <div class="text-slate-400 text-xs mt-1" id="memoryValue">512 MB</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security Settings -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-shield-alt text-red-400"></i> Security Protocols</h4>
+              <span class="widget-status optimal">Active</span>
+            </div>
+            <div class="space-y-4">
+              <div class="setting-group">
+                <label class="form-label">Data Encryption</label>
+                <select class="form-input" id="encryptionLevel">
+                  <option value="aes128">AES-128</option>
+                  <option value="aes256" selected>AES-256</option>
+                  <option value="quantum">Quantum-Resistant</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label class="form-label">Session Timeout</label>
+                <input type="number" min="5" max="240" value="30" class="form-input" id="sessionTimeout">
+                <div class="text-slate-400 text-xs mt-1">Minutes of inactivity</div>
+              </div>
+              <div class="setting-group">
+                <label class="form-label">Audit Logging</label>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-300">Enable detailed logs</span>
+                  <label class="switch">
+                    <input type="checkbox" id="auditLogging" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Settings -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-network-wired text-blue-400"></i> Network Configuration</h4>
+              <span class="widget-status optimal">Connected</span>
+            </div>
+            <div class="space-y-4">
+              <div class="setting-group">
+                <label class="form-label">API Endpoint</label>
+                <input type="text" class="form-input" id="apiEndpoint" value="https://api.neurovision.pro/v2">
+              </div>
+              <div class="setting-group">
+                <label class="form-label">WebSocket Server</label>
+                <input type="text" class="form-input" id="websocketServer" value="wss://ws.neurovision.pro">
+              </div>
+              <div class="setting-group">
+                <label class="form-label">Request Timeout</label>
+                <input type="number" min="5" max="60" value="30" class="form-input" id="requestTimeout">
+                <div class="text-slate-400 text-xs mt-1">Seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-end space-x-3 mt-6 pt-6 border-t border-slate-700/30">
+          <button class="premium-btn" id="resetSettings">Reset to Defaults</button>
+          <button class="premium-btn primary" id="saveAdvancedSettings">Save Configuration</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Multi-Camera Management Modal -->
+  <div id="cameraManagementModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cameraManagementTitle">
+    <div class="premium-modal-content max-w-6xl">
+      <div class="premium-modal-header">
+        <h3 id="cameraManagementTitle">Multi-Camera Management</h3>
+        <button class="premium-modal-close" aria-label="Close camera management modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <div class="enterprise-camera-grid" id="cameraManagementGrid">
+          <!-- Camera feeds will be populated here -->
+        </div>
+        
+        <div class="enterprise-widget mt-6">
+          <div class="widget-header">
+            <h4><i class="fas fa-sliders-h text-yellow-400"></i> Camera Configuration</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="setting-group">
+              <label class="form-label">Stream Quality</label>
+              <select class="form-input" id="streamQuality">
+                <option value="low">Low (480p)</option>
+                <option value="medium" selected>Medium (720p)</option>
+                <option value="high">High (1080p)</option>
+                <option value="ultra">Ultra (4K)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="form-label">Frame Rate</label>
+              <select class="form-input" id="frameRate">
+                <option value="15">15 FPS</option>
+                <option value="24">24 FPS</option>
+                <option value="30" selected>30 FPS</option>
+                <option value="60">60 FPS</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="form-label">Bitrate</label>
+              <select class="form-input" id="bitrate">
+                <option value="low">Low (1 Mbps)</option>
+                <option value="medium" selected>Medium (2.5 Mbps)</option>
+                <option value="high">High (5 Mbps)</option>
+                <option value="maximum">Maximum (10 Mbps)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end space-x-3 mt-6 pt-6 border-t border-slate-700/30">
+          <button class="premium-btn warning" id="refreshCameras">Refresh Camera List</button>
+          <button class="premium-btn primary" id="applyCameraSettings">Apply Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Face Database Analytics Modal -->
+  <div id="databaseAnalyticsModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="databaseAnalyticsTitle">
+    <div class="premium-modal-content max-w-5xl">
+      <div class="premium-modal-header">
+        <h3 id="databaseAnalyticsTitle">Face Database Analytics</h3>
+        <button class="premium-modal-close" aria-label="Close database analytics modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Statistics Overview -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-chart-pie text-purple-400"></i> Database Statistics</h4>
+            </div>
+            <div class="database-stats">
+              <div class="stat">
+                <span class="stat-value" id="totalFaces">247</span>
+                <span class="stat-label">Total Faces</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="recognizedToday">1,842</span>
+                <span class="stat-label">Recognitions Today</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="matchAccuracy">98.7%</span>
+                <span class="stat-label">Match Accuracy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Metrics -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-tachometer-alt text-green-400"></i> Performance Metrics</h4>
+            </div>
+            <div class="analytics-metrics">
+              <div class="metric">
+                <span class="metric-label">Average Processing Time</span>
+                <span class="metric-value">47ms</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Recognition Success Rate</span>
+                <span class="metric-value">96.3%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Database Query Speed</span>
+                <span class="metric-value">12ms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Department Distribution -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-users text-blue-400"></i> Department Distribution</h4>
+            </div>
+            <canvas id="departmentChart" height="200" aria-label="Department distribution chart"></canvas>
+          </div>
+
+          <!-- Recognition Trends -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-chart-line text-orange-400"></i> Recognition Trends</h4>
+            </div>
+            <canvas id="recognitionTrendsChart" height="200" aria-label="Recognition trends chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Advanced Analytics -->
+        <div class="enterprise-widget mt-6">
+          <div class="widget-header">
+            <h4><i class="fas fa-brain text-cyan-400"></i> AI Model Performance</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="text-center p-4 bg-slate-800/50 rounded-xl">
+              <div class="text-2xl font-bold text-white">99.1%</div>
+              <div class="text-slate-400 text-sm">Detection Accuracy</div>
+            </div>
+            <div class="text-center p-4 bg-slate-800/50 rounded-xl">
+              <div class="text-2xl font-bold text-white">98.7%</div>
+              <div class="text-slate-400 text-sm">Recognition Accuracy</div>
+            </div>
+            <div class="text-center p-4 bg-slate-800/50 rounded-xl">
+              <div class="text-2xl font-bold text-white">42ms</div>
+              <div class="text-slate-400 text-sm">Avg. Processing Time</div>
+            </div>
+            <div class="text-center p-4 bg-slate-800/50 rounded-xl">
+              <div class="text-2xl font-bold text-white">0.2%</div>
+              <div class="text-slate-400 text-sm">False Positive Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: User Management Modal -->
+  <div id="userManagementModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="userManagementTitle">
+    <div class="premium-modal-content max-w-7xl">
+      <div class="premium-modal-header">
+        <h3 id="userManagementTitle">User & Access Management</h3>
+        <button class="premium-modal-close" aria-label="Close user management modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <div class="flex justify-between items-center mb-6">
+          <div class="flex space-x-3">
+            <button class="premium-btn primary" id="addUserBtn">
+              <i class="fas fa-user-plus"></i>
+              <span>Add User</span>
+            </button>
+            <button class="premium-btn warning" id="importUsersBtn">
+              <i class="fas fa-file-import"></i>
+              <span>Import Users</span>
+            </button>
+          </div>
+          <div class="flex space-x-3">
+            <input type="text" placeholder="Search users..." class="form-input w-64" id="userSearch">
+            <button class="premium-btn" id="exportUsersBtn">
+              <i class="fas fa-file-export"></i>
+              <span>Export</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="enterprise-widget">
+          <div class="overflow-x-auto">
+            <table class="w-full" aria-label="User management table">
+              <thead>
+                <tr class="border-b border-slate-700/30">
+                  <th class="text-left p-3 text-slate-400 font-medium">User</th>
+                  <th class="text-left p-3 text-slate-400 font-medium">Role</th>
+                  <th class="text-left p-3 text-slate-400 font-medium">Department</th>
+                  <th class="text-left p-3 text-slate-400 font-medium">Access Level</th>
+                  <th class="text-left p-3 text-slate-400 font-medium">Last Active</th>
+                  <th class="text-left p-3 text-slate-400 font-medium">Status</th>
+                  <th class="text-left p-3 text-slate-400 font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Users will be populated here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Role Management -->
+        <div class="enterprise-widget mt-6">
+          <div class="widget-header">
+            <h4><i class="fas fa-user-shield text-purple-400"></i> Role Permissions</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="role-card">
+              <div class="role-header admin">
+                <i class="fas fa-crown"></i>
+                <h5>Administrator</h5>
+              </div>
+              <div class="role-permissions">
+                <span class="permission">Full System Access</span>
+                <span class="permission">User Management</span>
+                <span class="permission">Database Administration</span>
+                <span class="permission">System Configuration</span>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-header manager">
+                <i class="fas fa-user-tie"></i>
+                <h5>Manager</h5>
+              </div>
+              <div class="role-permissions">
+                <span class="permission">Team Management</span>
+                <span class="permission">Analytics Access</span>
+                <span class="permission">Report Generation</span>
+                <span class="permission">Limited Configuration</span>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-header analyst">
+                <i class="fas fa-chart-bar"></i>
+                <h5>Analyst</h5>
+              </div>
+              <div class="role-permissions">
+                <span class="permission">Data Analytics</span>
+                <span class="permission">Report Viewing</span>
+                <span class="permission">Export Capabilities</span>
+                <span class="permission">Read-Only Access</span>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-header viewer">
+                <i class="fas fa-eye"></i>
+                <h5>Viewer</h5>
+              </div>
+              <div class="role-permissions">
+                <span class="permission">Live Feed Access</span>
+                <span class="permission">Basic Analytics</span>
+                <span class="permission">Limited Exports</span>
+                <span class="permission">Read-Only</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: System Health Dashboard Modal -->
+  <div id="systemHealthModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="systemHealthTitle">
+    <div class="premium-modal-content max-w-6xl">
+      <div class="premium-modal-header">
+        <h3 id="systemHealthTitle">System Health & Monitoring</h3>
+        <button class="premium-modal-close" aria-label="Close system health modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <!-- System Status Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="health-card optimal">
+            <div class="health-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <div class="health-content">
+              <div class="health-value">99.9%</div>
+              <div class="health-label">System Uptime</div>
+            </div>
+          </div>
+          <div class="health-card optimal">
+            <div class="health-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <div class="health-content">
+              <div class="health-value">42%</div>
+              <div class="health-label">CPU Usage</div>
+            </div>
+          </div>
+          <div class="health-card warning">
+            <div class="health-icon">
+              <i class="fas fa-memory"></i>
+            </div>
+            <div class="health-content">
+              <div class="health-value">78%</div>
+              <div class="health-label">Memory Usage</div>
+            </div>
+          </div>
+          <div class="health-card optimal">
+            <div class="health-icon">
+              <i class="fas fa-hdd"></i>
+            </div>
+            <div class="health-content">
+              <div class="health-value">1.2TB/2TB</div>
+              <div class="health-label">Storage</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Status -->
+        <div class="enterprise-widget">
+          <div class="widget-header">
+            <h4><i class="fas fa-cogs text-blue-400"></i> Service Status</h4>
+          </div>
+          <div class="status-items">
+            <div class="status-item">
+              <span class="status-label">AI Recognition Engine</span>
+              <span class="status-value optimal">Operational</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Face Database</span>
+              <span class="status-value optimal">Online</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Camera Systems</span>
+              <span class="status-value optimal">Connected</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Analytics Pipeline</span>
+              <span class="status-value optimal">Running</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">API Gateway</span>
+              <span class="status-value optimal">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-chart-line text-green-400"></i> CPU & Memory Usage</h4>
+            </div>
+            <canvas id="systemMetricsChart" height="250" aria-label="System metrics chart"></canvas>
+          </div>
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-network-wired text-purple-400"></i> Network Traffic</h4>
+            </div>
+            <canvas id="networkTrafficChart" height="250" aria-label="Network traffic chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="enterprise-widget mt-6">
+          <div class="widget-header">
+            <h4><i class="fas fa-bell text-yellow-400"></i> Recent System Alerts</h4>
+          </div>
+          <div class="space-y-3">
+            <div class="enterprise-alert alert-low">
+              <div class="alert-header">
+                <span class="alert-type">Low Priority</span>
+                <span class="alert-time">2 hours ago</span>
+              </div>
+              <div class="alert-message">Increased memory usage detected in analytics service</div>
+              <div class="alert-actions">
+                <button class="alert-action-btn">Acknowledge</button>
+                <button class="alert-action-btn primary">View Details</button>
+              </div>
+            </div>
+            <div class="enterprise-alert alert-medium">
+              <div class="alert-header">
+                <span class="alert-type">Medium Priority</span>
+                <span class="alert-time">5 hours ago</span>
+              </div>
+              <div class="alert-message">Camera 3 connection unstable - reconnecting automatically</div>
+              <div class="alert-actions">
+                <button class="alert-action-btn">Acknowledge</button>
+                <button class="alert-action-btn primary">View Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Modal -->
+  <div id="privacyModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="premium-modal-content">
+      <div class="premium-modal-header">
+        <h3 id="privacyModalTitle">Privacy Policy</h3>
+        <button class="premium-modal-close" aria-label="Close privacy modal">&times;</button>
+      </div>
+      <div class="premium-modal-body text-slate-300">
+        <p>We value your privacy. All video processing is performed locally in your browser. No images are stored or transmitted without your explicit consent. You may enable/disable features in <strong>System Settings</strong>.</p>
+        <p class="mt-3">This demo application uses a simulated dataset for demonstration unless you accept camera access.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div id="analyticsModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
+    <div class="premium-modal-content">
+      <div class="premium-modal-header">
+        <h3 id="analyticsModalTitle">Advanced Analytics</h3>
+        <button class="premium-modal-close" aria-label="Close analytics modal">&times;</button>
+      </div>
+      <div class="premium-modal-body text-slate-300">
+        <canvas id="modalAnalyticsChart" width="800" height="400" aria-label="Modal analytics chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Face Database Modal -->
+  <div id="databaseModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="databaseModalTitle">
+    <div class="premium-modal-content max-w-7xl">
+      <div class="premium-modal-header">
+        <h3 id="databaseModalTitle">Face Database Management</h3>
+        <button class="premium-modal-close" aria-label="Close database modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <div class="flex justify-between items-center mb-6">
+          <div class="flex space-x-3">
+            <button class="premium-btn primary" id="addFaceBtn">
+              <i class="fas fa-user-plus"></i>
+              <span>Add New Face</span>
+            </button>
+            <button class="premium-btn warning" id="importFacesBtn">
+              <i class="fas fa-file-import"></i>
+              <span>Import Faces</span>
+            </button>
+            <button class="premium-btn" id="trainModelsBtn">
+              <i class="fas fa-robot"></i>
+              <span>Train Models</span>
+            </button>
+          </div>
+          <div class="flex space-x-3">
+            <input type="text" placeholder="Search faces..." class="form-input w-64" id="faceSearch">
+            <button class="premium-btn success" id="exportDatabaseBtn">
+              <i class="fas fa-file-export"></i>
+              <span>Export</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Database Statistics -->
+        <div class="database-stats mb-6">
+          <div class="stat">
+            <span class="stat-value">247</span>
+            <span class="stat-label">Total Faces</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">1,842</span>
+            <span class="stat-label">Recognitions Today</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">98.7%</span>
+            <span class="stat-label">Match Accuracy</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">42ms</span>
+            <span class="stat-label">Avg. Processing</span>
+          </div>
+        </div>
+
+        <!-- Faces Grid -->
+        <div class="faces-grid" id="facesGrid">
+          <!-- Face cards will be populated here -->
+        </div>
+
+        <!-- Database Actions -->
+        <div class="database-actions mt-6 pt-6 border-t border-slate-700/30">
+          <div class="flex justify-between items-center">
+            <div class="text-slate-400 text-sm">
+              Showing <span id="visibleFaces">0</span> of <span id="totalFacesCount">0</span> faces
+            </div>
+            <div class="flex space-x-3">
+              <button class="premium-btn warning" id="clearDatabaseBtn">
+                <i class="fas fa-trash"></i>
+                <span>Clear Database</span>
+              </button>
+              <button class="premium-btn danger" id="backupDatabaseBtn">
+                <i class="fas fa-save"></i>
+                <span>Backup Database</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Add Face Modal -->
+  <div id="addFaceModal" class="premium-modal hidden" role="dialog" aria-modal="true" aria-labelledby="addFaceModalTitle">
+    <div class="premium-modal-content max-w-4xl">
+      <div class="premium-modal-header">
+        <h3 id="addFaceModalTitle">Add New Face to Database</h3>
+        <button class="premium-modal-close" aria-label="Close add face modal">&times;</button>
+      </div>
+      <div class="premium-modal-body">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Face Capture Preview -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-camera text-blue-400"></i> Face Capture</h4>
+            </div>
+            <div class="face-capture-preview" id="faceCapturePreview">
+              <div class="preview-placeholder">
+                <i class="fas fa-user text-4xl mb-3"></i>
+                <p>Face preview will appear here</p>
+                <button class="premium-btn primary mt-4" id="captureFaceBtn">
+                  <i class="fas fa-camera"></i>
+                  <span>Capture Face</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Face Information Form -->
+          <div class="enterprise-widget">
+            <div class="widget-header">
+              <h4><i class="fas fa-info-circle text-green-400"></i> Face Information</h4>
+            </div>
+            <div class="space-y-4">
+              <div class="form-group">
+                <label class="form-label" for="faceName">Full Name *</label>
+                <input type="text" id="faceName" class="form-input" placeholder="Enter full name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="faceRole">Role/Position</label>
+                <input type="text" id="faceRole" class="form-input" placeholder="Enter role or position">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="faceDepartment">Department</label>
+                <select id="faceDepartment" class="form-input">
+                  <option value="">Select Department</option>
+                  <option value="executive">Executive</option>
+                  <option value="engineering">Engineering</option>
+                  <option value="security">Security</option>
+                  <option value="hr">Human Resources</option>
+                  <option value="operations">Operations</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="faceAccessLevel">Access Level</label>
+                <select id="faceAccessLevel" class="form-input">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="faceNotes">Additional Notes</label>
+                <textarea id="faceNotes" class="form-input" rows="3" placeholder="Any additional information..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Settings -->
+        <div class="enterprise-widget mt-6">
+          <div class="widget-header">
+            <h4><i class="fas fa-cogs text-yellow-400"></i> Advanced Settings</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="form-group">
+              <label class="form-label" for="faceConfidence">Confidence Threshold</label>
+              <input type="range" min="70" max="99" value="85" class="slider-gradient w-full" id="faceConfidence">
+              <div class="text-slate-400 text-xs mt-1" id="confidenceValue">85%</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faceExpiry">Data Expiry</label>
+              <select id="faceExpiry" class="form-input">
+                <option value="never">Never</option>
+                <option value="30days">30 Days</option>
+                <option value="90days">90 Days</option>
+                <option value="1year">1 Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faceNotifications">Notifications</label>
+              <select id="faceNotifications" class="form-input">
+                <option value="all">All Recognitions</option>
+                <option value="high-confidence">High Confidence Only</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-end space-x-3 mt-6 pt-6 border-t border-slate-700/30">
+          <button class="premium-btn" id="cancelAddFace">Cancel</button>
+          <button class="premium-btn primary" id="saveFaceBtn" disabled>
+            <i class="fas fa-save"></i>
+            <span>Save Face Data</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main layout: background effects -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-slate-900 to-slate-900"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+    <canvas id="particleCanvas" class="absolute inset-0"></canvas>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="relative z-30 flex min-h-screen">
+    <!-- Sidebar -->
+    <nav class="w-80 bg-slate-900/95 backdrop-blur-xl border-r border-slate-700/50 shadow-2xl flex flex-col transition-all duration-300 sidebar" aria-label="Main navigation">
+      <!-- Logo -->
+      <div class="p-6 border-b border-slate-700/50">
+        <div class="flex items-center space-x-3">
+          <div class="relative">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 via-purple-600 to-cyan-500 rounded-2xl flex items-center justify-center shadow-2xl">
+              <i class="fas fa-brain text-white text-lg"></i>
+            </div>
+            <div class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-slate-900 shadow-lg animate-pulse" aria-hidden="true"></div>
+          </div>
+          <div>
+            <h1 class="text-xl font-black gradient-text">NEUROVISION PRO</h1>
+            <p class="text-slate-400 text-xs font-medium">ENTERPRISE EDITION</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW: Quick Actions Panel -->
+      <div class="p-4 border-b border-slate-700/50">
+        <div class="space-y-2">
+          <button class="premium-btn primary w-full justify-center" id="quickStartBtn">
+            <i class="fas fa-rocket"></i>
+            <span>Quick Start</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button class="premium-btn success" id="multiViewBtn">
+              <i class="fas fa-th"></i>
+              <span>Multi-View</span>
+            </button>
+            <button class="premium-btn warning" id="healthCheckBtn">
+              <i class="fas fa-heartbeat"></i>
+              <span>Health Check</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex-1 p-4 space-y-2" role="navigation" aria-label="Primary navigation">
+        <a href="#" class="nav-item active" data-page="dashboard" role="button" aria-current="page">
+          <i class="fas fa-home text-blue-400" aria-hidden="true"></i>
+          <span>Dashboard</span>
+          <span class="nav-badge" aria-label="Live processing">Live</span>
+        </a>
+        <a href="#" class="nav-item" data-page="database" role="button">
+          <i class="fas fa-database text-purple-400" aria-hidden="true"></i>
+          <span>Face Database</span>
+          <span class="nav-badge" aria-label="247 entries">247</span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics" role="button">
+          <i class="fas fa-chart-bar text-green-400" aria-hidden="true"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings" role="button">
+          <i class="fas fa-cog text-yellow-400" aria-hidden="true"></i>
+          <span>System Settings</span>
+        </a>
+        <a href="#" class="nav-item" data-page="security" role="button">
+          <i class="fas fa-shield-alt text-red-400" aria-hidden="true"></i>
+          <span>Security</span>
+        </a>
+        
+        <!-- NEW: Advanced Navigation Sections -->
+        <div class="pt-4 mt-4 border-t border-slate-700/30">
+          <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-2">Advanced Features</p>
+          <a href="#" class="nav-item" data-page="cameras" role="button">
+            <i class="fas fa-video text-cyan-400" aria-hidden="true"></i>
+            <span>Camera Management</span>
+            <span class="nav-badge" aria-label="4 cameras">4</span>
+          </a>
+          <a href="#" class="nav-item" data-page="users" role="button">
+            <i class="fas fa-users text-pink-400" aria-hidden="true"></i>
+            <span>User Management</span>
+          </a>
+          <a href="#" class="nav-item" data-page="reports" role="button">
+            <i class="fas fa-file-alt text-orange-400" aria-hidden="true"></i>
+            <span>Reports</span>
+          </a>
+          <a href="#" class="nav-item" data-page="alerts" role="button">
+            <i class="fas fa-bell text-yellow-400" aria-hidden="true"></i>
+            <span>Alerts & Notifications</span>
+            <span class="nav-badge" aria-label="3 new">3</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- System Status -->
+      <div class="p-4 border-t border-slate-700/50" role="complementary" aria-label="System status">
+        <div class="bg-slate-800/50 rounded-2xl p-4">
+          <h3 class="text-slate-300 text-sm font-semibold mb-3">System Status</h3>
+          <div class="space-y-3" role="status">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400 text-sm">AI Engine</span>
+              <span id="aiStatus" class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-xs font-medium">Loading</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400 text-sm">Camera System</span>
+              <span id="cameraStatus" class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-medium">Initializing</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400 text-sm">Storage</span>
+              <span class="text-slate-300 text-sm">1.2TB / 2TB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW: Quick Settings Panel -->
+      <div class="p-4 border-t border-slate-700/50">
+        <div class="space-y-3">
+          <h3 class="text-slate-300 text-sm font-semibold">Quick Settings</h3>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 text-sm">Dark Mode</span>
+            <label class="switch">
+              <input type="checkbox" id="darkModeToggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 text-sm">Notifications</span>
+            <label class="switch">
+              <input type="checkbox" id="notificationsToggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 text-sm">Auto-Save</span>
+            <label class="switch">
+              <input type="checkbox" id="autoSaveToggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Toggle -->
+      <button id="sidebarToggle" class="absolute -right-3 top-20 bg-slate-800/80 backdrop-blur-lg rounded-full w-6 h-6 flex items-center justify-center border border-slate-600/50 shadow-lg" aria-label="Toggle sidebar">
+        <i class="fas fa-chevron-left text-slate-300 text-xs"></i>
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <!-- Top Bar -->
+      <header class="h-16 bg-slate-900/80 backdrop-blur-xl border-b border-slate-700/50 px-6 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <!-- Mobile menu toggle button -->
+          <button id="mobileMenuToggle" class="md:hidden text-slate-300 hover:text-white transition-colors p-2 rounded-lg" aria-label="Open mobile menu" aria-expanded="false">
+            <i class="fas fa-bars text-lg"></i>
+          </button>
+          <h2 class="text-white font-semibold" id="pageTitle">Real-time Facial Intelligence Dashboard</h2>
+          <div class="hidden md:flex items-center space-x-2 px-3 py-1 bg-blue-500/20 rounded-full border border-blue-500/30">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" aria-hidden="true"></div>
+            <span class="text-blue-300 text-sm">LIVE STREAMING</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <!-- NEW: Quick Action Buttons -->
+          <div class="hidden md:flex items-center space-x-2">
+            <button class="premium-btn success text-sm" id="quickCaptureBtn">
+              <i class="fas fa-camera"></i>
+              <span>Capture</span>
+            </button>
+            <button class="premium-btn warning text-sm" id="quickAnalyzeBtn">
+              <i class="fas fa-chart-line"></i>
+              <span>Analyze</span>
+            </button>
+            <button class="premium-btn primary text-sm" id="quickExportBtn">
+              <i class="fas fa-download"></i>
+              <span>Export</span>
+            </button>
+          </div>
+
+          <div class="hidden md:flex items-center space-x-3">
+            <div class="text-right">
+              <p class="text-white text-sm font-medium">Dr. Sarah Chen</p>
+              <p class="text-slate-400 text-xs">Administrator</p>
+            </div>
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+              <span class="text-white font-semibold">SC</span>
+            </div>
+          </div>
+          <button id="userMenuToggle" class="md:hidden text-slate-300 hover:text-white transition-colors" aria-label="User menu">
+            <i class="fas fa-user-circle text-xl"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="flex-1 overflow-auto p-6" id="mainContent">
+        <!-- Dashboard Page (Default) -->
+        <div id="dashboardPage" class="page-content active">
+          <div class="grid grid-cols-12 gap-6">
+            <!-- Main Camera Feed -->
+            <div class="col-span-12 xl:col-span-8">
+              <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-700/50">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                      <i class="fas fa-video text-blue-400"></i>
+                      <span>AI Vision Processing</span>
+                    </h3>
+                    <div class="flex items-center space-x-3">
+                      <div class="flex items-center space-x-2">
+                        <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span class="text-slate-300 text-sm">HD Ready</span>
+                      </div>
+                      <div class="w-px h-6 bg-slate-600"></div>
+                      <span class="text-slate-300 text-sm">Real-time AI</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <div id="videoContainer" class="relative w-full aspect-video bg-gradient-to-br from-slate-800 to-slate-900">
+                    <video id="video" autoplay muted playsinline class="w-full h-full object-cover" aria-label="Live camera feed"></video>
+                    <canvas id="overlay" class="absolute inset-0 pointer-events-none"></canvas>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none"></div>
+
+                    <!-- Camera Controls Overlay -->
+                    <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-lg rounded-2xl p-4 border border-slate-600/50">
+                      <div class="flex items-center space-x-3 mb-3">
+                        <i class="fas fa-camera text-blue-400"></i>
+                        <select id="cameraSelector" class="bg-slate-700/50 border border-slate-600/50 rounded-xl p-2 text-white text-sm" aria-label="Select camera">
+                          <option value="">Loading cameras...</option>
+                        </select>
+                      </div>
+                      <div class="flex items-center space-x-2 text-xs text-slate-300">
+                        <i class="fas fa-microchip"></i>
+                        <span>AI Processing: <span id="processingStatus" class="text-green-400">Ready</span></span>
+                      </div>
+                    </div>
+
+                    <!-- AI Processing Overlay -->
+                    <div class="absolute top-4 left-4 bg-black/50 backdrop-blur-lg rounded-2xl p-4 border border-slate-600/50">
+                      <div class="flex items-center space-x-3">
+                        <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span class="text-white text-sm font-medium">AI Processing</span>
+                      </div>
+                      <div class="mt-2 space-y-1">
+                        <div class="flex justify-between text-xs">
+                          <span class="text-slate-300">Faces Detected</span>
+                          <span class="text-emerald-400 font-mono performance-metric" id="faceCount">0</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                          <span class="text-slate-300">Accuracy</span>
+                          <span class="text-blue-400 font-mono performance-metric" id="accuracyRate">98.7%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Control Bar -->
+                  <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2">
+                    <div class="flex items-center space-x-3 bg-black/50 backdrop-blur-lg rounded-2xl p-3 border border-slate-600/50">
+                      <button id="startBtn" class="premium-btn primary" aria-label="Start AI detection">
+                        <i class="fas fa-play"></i>
+                        <span>Start AI</span>
+                      </button>
+                      <button id="captureBtn" class="premium-btn success" disabled aria-label="Capture current frame">
+                        <i class="fas fa-camera"></i>
+                        <span>Capture</span>
+                      </button>
+                      <button id="analyzeBtn" class="premium-btn warning" aria-label="Analyze results">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analyze</span>
+                      </button>
+                      <button id="exportBtn" class="premium-btn danger" aria-label="Export data">
+                        <i class="fas fa-download"></i>
+                        <span>Export</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- NEW: Multi-Camera Grid -->
+              <div id="cameraGrid" class="hidden mt-6">
+                <div class="enterprise-camera-grid" id="multiCameraContainer">
+                  <!-- Camera feeds will be populated here -->
+                </div>
+              </div>
+
+              <!-- Analytics Row -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <div class="analytics-card card-hover">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-slate-300 text-sm font-semibold">Detection Accuracy</h4>
+                    <i class="fas fa-bullseye text-blue-400"></i>
+                  </div>
+                  <div class="text-3xl font-bold text-white mb-2 performance-metric" id="detectionAccuracy">98.7%</div>
+                  <div class="w-full bg-slate-700 rounded-full h-2">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-2 rounded-full" style="width: 98.7%"></div>
+                  </div>
+                </div>
+
+                <div class="analytics-card card-hover">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-slate-300 text-sm font-semibold">Processing Speed</h4>
+                    <i class="fas fa-bolt text-green-400"></i>
+                  </div>
+                  <div class="text-3xl font-bold text-white mb-2 performance-metric" id="processingSpeed">47ms</div>
+                  <div class="text-slate-400 text-sm">Per frame analysis</div>
+                </div>
+
+                <div class="analytics-card card-hover">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-slate-300 text-sm font-semibold">System Uptime</h4>
+                    <i class="fas fa-server text-purple-400"></i>
+                  </div>
+                  <div class="text-3xl font-bold text-white mb-2">99.9%</div>
+                  <div class="text-slate-400 text-sm">30 days continuous</div>
+                </div>
+              </div>
+
+              <!-- NEW: Recent Activity Feed -->
+              <div class="enterprise-widget mt-6">
+                <div class="widget-header">
+                  <h4><i class="fas fa-history text-cyan-400"></i> Recent Activity</h4>
+                  <button class="premium-btn text-sm" id="clearActivityBtn">Clear All</button>
+                </div>
+                <div class="space-y-3 max-h-64 overflow-y-auto" id="activityFeed">
+                  <!-- Activity items will be populated here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Side Panels -->
+            <div class="col-span-12 xl:col-span-4 space-y-6 mt-6 xl:mt-0">
+              <!-- Recognition Results -->
+              <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-700/50">
+                  <h3 class="text-white font-semibold flex items-center space-x-3">
+                    <i class="fas fa-user-check text-green-400"></i>
+                    <span>Identified Persons</span>
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Live</span>
+                  </h3>
+                </div>
+                <div class="p-6">
+                  <div id="recognitionResults" class="space-y-4 max-h-96 overflow-y-auto">
+                    <!-- Results will be populated here -->
+                    <div class="text-center py-8 text-slate-500">
+                      <i class="fas fa-user-slash text-3xl mb-3"></i>
+                      <p>AI not active</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-time Analytics -->
+              <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-700/50">
+                  <h3 class="text-white font-semibold flex items-center space-x-3">
+                    <i class="fas fa-chart-pie text-purple-400"></i>
+                    <span>Performance Metrics</span>
+                  </h3>
+                </div>
+                <div class="p-6">
+                  <canvas id="performanceChart" width="400" height="200" aria-label="Performance metrics chart"></canvas>
+                </div>
+              </div>
+
+              <!-- NEW: System Alerts Panel -->
+              <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-700/50">
+                  <h3 class="text-white font-semibold flex items-center space-x-3">
+                    <i class="fas fa-exclamation-triangle text-red-400"></i>
+                    <span>System Alerts</span>
+                    <span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-xs">3 New</span>
+                  </h3>
+                </div>
+                <div class="p-6">
+                  <div class="space-y-4 max-h-64 overflow-y-auto" id="alertsPanel">
+                    <div class="enterprise-alert alert-high">
+                      <div class="alert-header">
+                        <span class="alert-type">High Priority</span>
+                        <span class="alert-time">Just now</span>
+                      </div>
+                      <div class="alert-message">Multiple unauthorized access attempts detected</div>
+                      <div class="alert-actions">
+                        <button class="alert-action-btn">Acknowledge</button>
+                        <button class="alert-action-btn primary">Investigate</button>
+                      </div>
+                    </div>
+                    <div class="enterprise-alert alert-medium">
+                      <div class="alert-header">
+                        <span class="alert-type">Medium Priority</span>
+                        <span class="alert-time">5 min ago</span>
+                      </div>
+                      <div class="alert-message">Camera 2 feed quality degraded</div>
+                      <div class="alert-actions">
+                        <button class="alert-action-btn">Acknowledge</button>
+                        <button class="alert-action-btn primary">View Details</button>
+                      </div>
+                    </div>
+                    <div class="enterprise-alert alert-low">
+                      <div class="alert-header">
+                        <span class="alert-type">Low Priority</span>
+                        <span class="alert-time">1 hour ago</span>
+                      </div>
+                      <div class="alert-message">Storage usage approaching 80% capacity</div>
+                      <div class="alert-actions">
+                        <button class="alert-action-btn">Acknowledge</button>
+                        <button class="alert-action-btn primary">Manage Storage</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Database Page -->
+        <div id="databasePage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50 flex justify-between items-center">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-database text-purple-400"></i>
+                <span>Face Database Management</span>
+              </h3>
+              <button class="premium-btn primary" id="addNewFaceBtn" aria-label="Add new face to database">
+                <i class="fas fa-plus"></i>
+                <span>Add New Face</span>
+              </button>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="faceGrid">
+                <!-- Face entries will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analyticsPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-chart-bar text-green-400"></i>
+                <span>Advanced Analytics</span>
+              </h3>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/30">
+                  <h4 class="text-white font-medium mb-4">Detection Trends</h4>
+                  <canvas id="trendsChart" height="250" aria-label="Detection trends chart"></canvas>
+                </div>
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/30">
+                  <h4 class="text-white font-medium mb-4">Recognition Accuracy</h4>
+                  <canvas id="accuracyChart" height="250" aria-label="Recognition accuracy chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-cog text-yellow-400"></i>
+                <span>System Settings</span>
+              </h3>
+            </div>
+            <div class="p-6">
+              <div class="space-y-6">
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/30">
+                  <h4 class="text-white font-medium mb-4">AI Processing Settings</h4>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="text-slate-300 text-sm block mb-2">Detection Sensitivity</label>
+                      <input type="range" min="1" max="100" value="75" class="slider-gradient w-full" aria-label="Detection sensitivity" id="sensitivity" />
+                    </div>
+                    <div>
+                      <label class="text-slate-300 text-sm block mb-2">Processing Frequency</label>
+                      <select id="processingFrequency" class="w-full bg-slate-700/50 border border-slate-600/50 rounded-xl p-3 text-white" aria-label="Processing frequency">
+                        <option>Real-time (30 FPS)</option>
+                        <option>High (15 FPS)</option>
+                        <option>Balanced (10 FPS)</option>
+                        <option>Low (5 FPS)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/30">
+                  <h4 class="text-white font-medium mb-4">Privacy & Security</h4>
+                  <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-slate-300">Data Encryption</span>
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="encryptionToggle" class="sr-only peer" checked aria-label="Enable data encryption">
+                        <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                      </label>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-slate-300">Automatic Updates</span>
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="updatesToggle" class="sr-only peer" aria-label="Enable automatic updates">
+                        <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Page -->
+        <div id="securityPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-shield-alt text-red-400"></i>
+                <span>Security</span>
+              </h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-400">Security logs and controls will be displayed here. In demo mode, these are simulated.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Camera Management Page -->
+        <div id="camerasPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50 flex justify-between items-center">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-video text-cyan-400"></i>
+                <span>Camera Management</span>
+              </h3>
+              <button class="premium-btn primary" id="manageCamerasBtn">
+                <i class="fas fa-cogs"></i>
+                <span>Camera Settings</span>
+              </button>
+            </div>
+            <div class="p-6">
+              <div class="enterprise-camera-grid" id="cameraManagementPageGrid">
+                <!-- Camera management content will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: User Management Page -->
+        <div id="usersPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50 flex justify-between items-center">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-users text-pink-400"></i>
+                <span>User Management</span>
+              </h3>
+              <button class="premium-btn primary" id="openUserManagementBtn">
+                <i class="fas fa-user-cog"></i>
+                <span>Manage Users</span>
+              </button>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-400">User management interface will be displayed here. Use the button above to open the full user management modal.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Reports Page -->
+        <div id="reportsPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-file-alt text-orange-400"></i>
+                <span>Reports & Analytics</span>
+              </h3>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="report-card">
+                  <div class="report-icon">
+                    <i class="fas fa-chart-bar"></i>
+                  </div>
+                  <h4>Daily Activity Report</h4>
+                  <p>Summary of facial recognition activities and system performance</p>
+                  <button class="premium-btn primary mt-4 w-full">Generate Report</button>
+                </div>
+                <div class="report-card">
+                  <div class="report-icon">
+                    <i class="fas fa-user-clock"></i>
+                  </div>
+                  <h4>Attendance Report</h4>
+                  <p>Employee presence and recognition patterns analysis</p>
+                  <button class="premium-btn primary mt-4 w-full">Generate Report</button>
+                </div>
+                <div class="report-card">
+                  <div class="report-icon">
+                    <i class="fas fa-shield-alt"></i>
+                  </div>
+                  <h4>Security Audit</h4>
+                  <p>Security events and access control violations</p>
+                  <button class="premium-btn primary mt-4 w-full">Generate Report</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Alerts Page -->
+        <div id="alertsPage" class="page-content hidden">
+          <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-700/50">
+              <h3 class="text-white font-semibold text-lg flex items-center space-x-3">
+                <i class="fas fa-bell text-yellow-400"></i>
+                <span>Alerts & Notifications</span>
+              </h3>
+            </div>
+            <div class="p-6">
+              <div class="space-y-4" id="alertsPageContent">
+                <!-- Alerts will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Local script -->
+  <script src="script.js"></script>
+</body>
+</html>
